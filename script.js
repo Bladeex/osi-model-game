@@ -16,9 +16,18 @@ cards.forEach(card => {
 slots.forEach(slot => {
     slot.addEventListener('click', () => {
         if (selectedCard !== null) {
+            if (slot.placedCard) {
+                slot.placedCard.hidden = false;
+            }
             slot.textContent = selectedCard.textContent;
+            slot.placedCard = selectedCard;
             selectedCard.classList.remove('selected');
+            selectedCard.hidden = true;
             selectedCard = null;
+        } else if (slot.placedCard) {
+            slot.placedCard.hidden = false;
+            slot.textContent = 'Empty';
+            slot.placedCard = null;
         }
     });
 });
