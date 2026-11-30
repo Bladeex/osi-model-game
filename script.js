@@ -1,5 +1,6 @@
 const cards = document.querySelectorAll('.card');
 const slots = document.querySelectorAll('.slot');
+const checkButton = document.querySelector('#check')
 let selectedCard = null;
 
 cards.forEach(card => {
@@ -30,4 +31,17 @@ slots.forEach(slot => {
             slot.placedCard = null;
         }
     });
+});
+
+checkButton.addEventListener('click', () => {
+    const resultDisplay = document.querySelector('#result');
+    let score = 0;
+    slots.forEach(slot => {
+        if (slot.placedCard) {
+            if (slot.dataset.layer === slot.placedCard.dataset.layer) {
+                score++;
+            }
+        }
+    });
+    resultDisplay.textContent = `You got ${score} out of ${cards.length} correct!`;
 });

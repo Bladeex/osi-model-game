@@ -13,44 +13,47 @@
     <section class="layers">
         <div class="layer">
             <span>7. Application</span>
-            <button class="slot">Empty</button>
+            <button class="slot" data-layer="7">Empty</button>
         </div>
 
         <div class="layer">
             <span>6. Presentation</span>
-            <button class="slot">Empty</button>
+            <button class="slot" data-layer="6">Empty</button>
         </div>
     
         <div class="layer">
             <span>5. Session</span>
-            <button class="slot">Empty</button>
+            <button class="slot" data-layer="5">Empty</button>
         </div>
     
         <div class="layer">
             <span>4. Transport</span>
-            <button class="slot">Empty</button>
+            <button class="slot" data-layer="4">Empty</button>
         </div>
 
         <div class="layer">
             <span>3. Network</span>
-            <button class="slot">Empty</button>
+            <button class="slot" data-layer="3">Empty</button>
         </div>
     
         <div class="layer">
             <span>2. Data Link</span>
-            <button class="slot">Empty</button>
+            <button class="slot" data-layer="2">Empty</button>
         </div>
     
         <div class="layer">
             <span>1. Physical</span>
-            <button class="slot">Empty</button>
+            <button class="slot" data-layer="1">Empty</button>
         </div>
     </section>
     <section class="cards">
-        <button class="card">handles encoding/decoding, compression/decompression and encryption/decryption</button>
-        <button class="card">provides access to networking services to programs running on a device</button>
-        <button class="card">transmits raw bits through some physical medium (e.g. copper wire)</button>
+        <button class="card" data-layer="6">handles encoding/decoding, compression/decompression and encryption/decryption</button>
+        <button class="card" data-layer="7">provides access to networking services to programs running on a device</button>
+        <button class="card" data-layer="1">transmits raw bits through some physical medium (e.g. copper wire)</button>
     </section>
+    <button id="check">Check Answer</button>
+    <p id="result" role="status"></p>
+
     <script src="script.js"></script>
 </body>
 </html>
