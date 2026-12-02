@@ -1,6 +1,8 @@
 const cards = document.querySelectorAll('.card');
 const slots = document.querySelectorAll('.slot');
-const checkButton = document.querySelector('#check')
+const checkButton = document.querySelector('#check');
+const resetButton = document.querySelector('#reset');
+const resultDisplay = document.querySelector('#result');
 let selectedCard = null;
 
 function returnCard(slot) {
@@ -38,7 +40,6 @@ slots.forEach(slot => {
 });
 
 checkButton.addEventListener('click', () => {
-    const resultDisplay = document.querySelector('#result');
     let score = 0;
     slots.forEach(slot => {
         if (slot.placedCard) {
@@ -52,4 +53,15 @@ checkButton.addEventListener('click', () => {
         }
     });
     resultDisplay.textContent = `You got ${score} out of ${cards.length} correct!`;
+});
+
+resetButton.addEventListener('click', () => {
+    slots.forEach(slot => {
+        returnCard(slot);
+        slot.disabled = false;
+        slot.classList.remove('correct');
+    });
+    resultDisplay.textContent = '';
+    selectedCard.classList.remove('selected');
+    selectedCard = null;
 });
