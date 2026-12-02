@@ -21,3 +21,9 @@
     color: black;
     border: 3px solid black;
 }
+
+.slot.correct {
+    background-color: green;
+    color: white;
+    border: 3px solid black;
+}

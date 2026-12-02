@@ -3,6 +3,14 @@ const slots = document.querySelectorAll('.slot');
 const checkButton = document.querySelector('#check')
 let selectedCard = null;
 
+function returnCard(slot) {
+    if (slot.placedCard !== null) {
+        slot.placedCard.hidden = false;
+        slot.textContent = 'Empty';
+        slot.placedCard = null;
+    }
+}
+
 cards.forEach(card => {
     card.addEventListener('click', () => {
         if (selectedCard !== null) {
@@ -26,9 +34,7 @@ slots.forEach(slot => {
             selectedCard.hidden = true;
             selectedCard = null;
         } else if (slot.placedCard) {
-            slot.placedCard.hidden = false;
-            slot.textContent = 'Empty';
-            slot.placedCard = null;
+            returnCard(slot);
         }
     });
 });
@@ -40,6 +46,10 @@ checkButton.addEventListener('click', () => {
         if (slot.placedCard) {
             if (slot.dataset.layer === slot.placedCard.dataset.layer) {
                 score++;
+                slot.disabled = true;
+                slot.classList.add('correct');
+            } else {
+                returnCard(slot);
             }
         }
     });
