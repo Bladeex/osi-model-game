@@ -56,6 +56,15 @@ function returnCard(slot) {
     }
 }
 
+// function to place a card into a slot
+function placeCard(slot, card) {
+    returnCard(slot);
+    slot.textContent = card.textContent;
+    slot.placedCard = card;
+    card.classList.remove('selected');
+    card.hidden = true;
+}
+
 // render the shuffled cards and the layers in the HTML
 const cardsContainer = document.querySelector('#cards');
 const layersContainer = document.querySelector('#layers');
@@ -87,11 +96,7 @@ cards.forEach(card => {
 slots.forEach(slot => {
     slot.addEventListener('click', () => {
         if (selectedCard !== null) {
-            returnCard(slot);
-            slot.textContent = selectedCard.textContent;
-            slot.placedCard = selectedCard;
-            selectedCard.classList.remove('selected');
-            selectedCard.hidden = true;
+            placeCard(slot, selectedCard);
             selectedCard = null;
         } else if (slot.placedCard) {
             returnCard(slot);
