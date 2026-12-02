@@ -1,29 +1,177 @@
-.layer {
-    display: flex;
-    gap: 1rem;
-    padding: 0.5rem;
-    border: 1px solid black;
+:root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --border: #475569;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #22c55e;
+    --selected: #facc15;
+    --radius: 8px;
 }
 
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    padding: 2rem 1rem;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+}
+
+h1, p, .layers, .cards, .controls {
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+h1 {
+    color: var(--accent);
+}
+
+button {
+    font: inherit;
+    color: inherit;
+}
+
+/* Layers */
+.layers {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+.layer {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.layer span {
+    flex: 0 0 9rem;     /* fixed width so the slots line up */
+    font-weight: bold;
+}
+
+/* Slots */
+.slot {
+    flex: 1;
+    min-height: 3rem;
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    background: transparent;
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.slot:hover:not(:disabled) {
+    border-color: var(--accent);
+}
+
+.slot.correct {
+    background: #166534;
+    color: white;
+    border: 3px solid var(--accent);   /* thicker, solid border: not just a colour change */
+    cursor: default;
+}
+
+.slot.correct::before {
+    content: "✓ ";
+}
+
+/* Cards */
 .cards {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-    margin-top: 1rem;
+    margin-top: 1.5rem;
 }
 
 .card {
     padding: 0.75rem;
+    text-align: left;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: grab;
+}
+
+.card:hover {
+    border-color: var(--accent);
 }
 
 .card.selected {
-    background-color: gold;
+    background: var(--selected);
     color: black;
     border: 3px solid black;
 }
 
-.slot.correct {
-    background-color: green;
-    color: white;
-    border: 3px solid black;
+/* Controls and result */
+.controls {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#check, #reset {
+    padding: 0.5rem 1rem;
+    background: var(--accent);
+    color: black;
+    border: none;
+    border-radius: var(--radius);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#reset {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+#result {
+    margin-top: 1rem;
+    font-weight: bold;
+}
+
+/* Keyboard users need a visible focus outline */
+button:focus-visible {
+    outline: 3px solid var(--selected);
+    outline-offset: 2px;
+}
+
+/* Smooth changes, unless the user prefers reduced motion */
+.card, .slot, button {
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card, .slot, button {
+        transition: none;
+    }
+}
+
+/* Phones: stack the layer name above its slot */
+@media (max-width: 600px) {
+    .layer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.25rem;
+    }
+
+    .layer span {
+        flex: none;
+    }
 }
