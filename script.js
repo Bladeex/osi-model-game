@@ -4,7 +4,7 @@ const checkButton = document.querySelector('#check')
 let selectedCard = null;
 
 function returnCard(slot) {
-    if (slot.placedCard !== null) {
+    if (slot.placedCard) {
         slot.placedCard.hidden = false;
         slot.textContent = 'Empty';
         slot.placedCard = null;
@@ -25,9 +25,7 @@ cards.forEach(card => {
 slots.forEach(slot => {
     slot.addEventListener('click', () => {
         if (selectedCard !== null) {
-            if (slot.placedCard) {
-                slot.placedCard.hidden = false;
-            }
+            returnCard(slot);
             slot.textContent = selectedCard.textContent;
             slot.placedCard = selectedCard;
             selectedCard.classList.remove('selected');
