@@ -1,5 +1,5 @@
 # OSI Model Game
-A browser-based definition-matching game designed to help with learning the OSI Model, play it ![here](https://bladeex.github.io/osi-model-game/)!
+A browser-based definition-matching game designed to help with learning the OSI Model, play it [here](https://bladeex.github.io/osi-model-game/)!
 
 <img src="img/game-screenshot.png" alt="Screenshot of the OSI Model Game" width="600">
 
