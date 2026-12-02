@@ -22,6 +22,7 @@ function renderCards(container, items) {
     items.forEach(item => {
         const el = document.createElement('button');
         el.className = 'card';
+        el.draggable = true;
         el.dataset.layer = item.number;     // sets data-layer
         el.textContent = item.definition;   // use textContent, not innerHTML
         container.appendChild(el);
@@ -63,6 +64,9 @@ function placeCard(slot, card) {
     slot.placedCard = card;
     card.classList.remove('selected');
     card.hidden = true;
+    if (card === selectedCard) {
+        selectedCard = null;
+    }
 }
 
 // render the shuffled cards and the layers in the HTML
@@ -79,6 +83,7 @@ const checkButton = document.querySelector('#check');
 const resetButton = document.querySelector('#reset');
 const resultDisplay = document.querySelector('#result');
 let selectedCard = null;
+let draggedCard = null;
 
 // add event listener to each card to select it when clicked
 cards.forEach(card => {
@@ -89,6 +94,14 @@ cards.forEach(card => {
         selectedCard = card;
         selectedCard.classList.add('selected');
     });
+
+    card.addEventListener('dragstart', () => {
+        draggedCard = card;
+    });
+
+    card.addEventListener('dragend', () => {
+        draggedCard = null;
+    });
 });
 
 // add event listener to each slot to place the selected card when clicked
@@ -97,9 +110,20 @@ slots.forEach(slot => {
     slot.addEventListener('click', () => {
         if (selectedCard !== null) {
             placeCard(slot, selectedCard);
-            selectedCard = null;
         } else if (slot.placedCard) {
             returnCard(slot);
+        }
+    });
+
+    slot.addEventListener('dragover', (e) => {
+        e.preventDefault();
+    });
+
+    slot.addEventListener('drop', (e) => {
+        if (draggedCard !== null && !slot.disabled) {
+            e.preventDefault();
+            placeCard(slot, draggedCard);
+            draggedCard = null;
         }
     });
 });
